@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="theme-toggle" class="theme-btn" aria-label="Alternar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <main class="container">
+        <div class="card">
+            <header class="card-header">
+                <i class="fas fa-shield-alt logo-icon"></i>
+                <h1>Gerador de Senhas</h1>
+                <p>Crie senhas seguras e customizadas instantaneamente.</p>
+            </header>
+
+            <section class="result-container">
+                <div class="password-wrapper">
+                    <input type="text" id="password-display" readonly placeholder="Sua senha aparecerá aqui">
+                    <span id="copy-tooltip" class="tooltip">Copiado!</span>
+                </div>
+                <div class="action-buttons">
+                    <button id="btn-regenerate" class="action-btn" title="Gerar outra senha">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button id="btn-copy" class="action-btn primary" title="Copiar senha">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="metrics-container">
+                <div class="strength-text">
+                    <span>Força da Senha: <strong id="strength-label">Fraca</strong></span>
+                    <span id="entropy-display">0 bits</span>
+                </div>
+                <div class="strength-bar-container">
+                    <div id="strength-bar" class="strength-bar"></div>
+                </div>
+            </section>
+
+            <section class="settings-container">
+                <div class="setting-row range-setting">
+                    <div class="setting-label">
+                        <label for="length-slider">Comprimento</label>
+                        <span id="length-val">16</span>
+                    </div>
+                    <input type="range" id="length-slider" min="4" max="64" value="16">
+                </div>
+
+                <div class="checkbox-grid">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="chk-uppercase" checked>
+                        <span class="custom-checkbox"></span>
+                        Maiúsculas (A-Z)
+                    </label>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="chk-lowercase" checked>
+                        <span class="custom-checkbox"></span>
+                        Minúsculas (a-z)
+                    </label>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="chk-numbers" checked>
+                        <span class="custom-checkbox"></span>
+                        Números (0-9)
+                    </label>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="chk-symbols">
+                        <span class="custom-checkbox"></span>
+                        Símbolos (!@#$)
+                    </label>
+                </div>
+            </section>
+
+            <button id="btn-generate-main" class="btn-main">
+                <i class="fas fa-key"></i> Gerar Senha Segura
+            </button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
